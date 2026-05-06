@@ -38,7 +38,11 @@ apt-get update && apt-get install -y libgl1 && pip uninstall -y opencv && pip in
 
 Make sure you configure `train_dit.py` or individual scripts with the correct paths to your data and model files.
 
+Once trained, you can run `sample_dit.py` to generate synthetic samples.
 
+## Acknowledgements
+
+This repository is mainly based on [StableDiffusion-PyTorch](https://github.com/explainingai-code/StableDiffusion-PyTorch) code base. We sincerely thank prior authors on this topic for their code base.
 
 ## Citation
 
