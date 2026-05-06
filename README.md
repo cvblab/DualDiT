@@ -1,8 +1,8 @@
 # DualDiT: A Conditional Dual-Output Diffusion Transformer for Joint Image and Segmentation Mask Generation
 
 <p float="left">
-  <img src="x8000_grid.png" width="25%" />
-  <img src="x8000_grid_mask.png" width="25%" />
+  <img src="x8000_grid.png" width="35%" />
+  <img src="x8000_grid_mask.png" width="35%" />
 </p>
 
 ## Description
