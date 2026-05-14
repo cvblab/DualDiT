@@ -49,7 +49,7 @@ class Unet(nn.Module):
             if 'class' in condition_types['type_cond']:
                 validate_class_config(self.condition_config)
                 self.class_cond = True
-                self.num_classes = self.condition_config['class_condition_config']['num_classes'] + 1 # CFG
+                self.num_classes = self.condition_config['class_condition_config']['num_classes'] + 1 #CGF
             if 'text' in condition_types['type_cond']:
                 validate_text_config(self.condition_config)
                 self.text_cond = True
@@ -60,7 +60,7 @@ class Unet(nn.Module):
                 self.context_class = True
                 self.context_cond = True
                 self.context_dim = self.condition_config['context_class_config']['context_dim']
-                self.num_classes = self.condition_config['context_class_config']['num_classes'] + 1 # CFG
+                self.num_classes = self.condition_config['context_class_config']['num_classes'] + 1 #CFG
             if 'image' in condition_types['type_cond']:
                 self.image_cond = True
                 self.im_cond_input_ch = self.condition_config['image_condition_config'][
