@@ -44,11 +44,11 @@ python train.py --model ldm
 ```
 Make sure you configure `train.py` or individual scripts with the correct paths to your data and model files.
 
-Once trained, you can run `sample_dit.py` to generate synthetic samples.
+Once trained, you can run `sample_dit.py` (or the file corresponding to each model type) to generate synthetic samples.
 
 ## Acknowledgements
 
-This repository is mainly based on [StableDiffusion-PyTorch](https://github.com/explainingai-code/StableDiffusion-PyTorch) code base. We sincerely thank prior authors on this topic for their code base.
+This repository builds upon the [StableDiffusion-PyTorch](https://github.com/explainingai-code/StableDiffusion-PyTorch) codebase for the diffusion training infrastructure. The DualDiT architecture, dual-output latent formulation, and downstream segmentation protocol are original contributions of this work.
 
 ## Citation
 
