@@ -33,10 +33,16 @@ pip install -r requirements.txt
 To train the model, run the following command in the terminal:
 
 ```bash
-apt-get update && apt-get install -y libgl1 && pip uninstall -y opencv && pip install -r requirements.txt  && ls -l ../data && ls -l ../results && python train_dit.py 
+apt-get update && apt-get install -y libgl1 && pip uninstall -y opencv && pip install -r requirements.txt && ls -l ../data && ls -l ../results && python train.py --model dualdit
 ```
-
-Make sure you configure `train_dit.py` or individual scripts with the correct paths to your data and model files.
+You can also train other available architectures:
+```bash
+python train.py --model ddpm
+```
+```bash
+python train.py --model ldm
+```
+Make sure you configure `train.py` or individual scripts with the correct paths to your data and model files.
 
 Once trained, you can run `sample_dit.py` to generate synthetic samples.
 

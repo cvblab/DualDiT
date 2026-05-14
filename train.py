@@ -643,8 +643,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Training...')
     parser.add_argument('--config', dest='config_path',
                         default='/workspace/data/code/3_Generation/DiffusionFGarciaModels/config/sequoia.yaml', type=str)
+    parser.add_argument('--model', dest='model_type', default='dualdit', type=str, choices=['ddpm', 'ldm', 'dualdit'], type=str)
     args = parser.parse_args()
 
-    # Choose the trainer: TrainerDDPM, TrainerLDM or TrainerDualDiT
-    trainer = TrainerDualDiT(args.config_path)
+    if args.model_type == 'ddpm':
+        trainer = TrainerDDPM(args.config_path)
+    elif args.model_type == 'ldm':
+        trainer = TrainerLDM(args.config_path)
+    elif args.model_type == 'dualdit':
+        trainer = TrainerDualDiT(args.config_path)
     trainer.train()
