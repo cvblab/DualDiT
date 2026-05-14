@@ -13,7 +13,14 @@ dataset_params:
     csv_file: /path/to/dataset/metadata.csv
     onlyresin: False
     transform: [512, 256]
-  
+
+ddpm:
+  target: models.unet_cond_ddpm.ClassConditionedUnet
+  params:
+    num_classes: 2
+    class_emb_size: 4
+    image_size: 512
+
 unet:
   target: models.unet_cond_base.Unet
   params:
