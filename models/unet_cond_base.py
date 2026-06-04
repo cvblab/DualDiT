@@ -9,14 +9,14 @@ from utils.config_utils import *
 class Unet(nn.Module):
     r"""
     Unet model comprising
-    Down blocks, Midblocks and Uplocks
+    Down blocks, Midblocks and Upblocks
     """
 
     def __init__(self, im_channels, down_channels, mid_channels, t_emb_dim, down_sample, num_down_layers,
                  num_mid_layers, num_up_layers, attns, norm_channels, num_heads, conv_out_channels, condition_types):
         super().__init__()
  
-        # Asignación de variables pasadas como argumentos
+        # Assignment of variables passed as arguments
         self.im_channels = im_channels
         self.down_channels = down_channels
         self.mid_channels = mid_channels
@@ -72,7 +72,7 @@ class Unet(nn.Module):
             # class embedding information for unconditional generation
             self.class_emb = nn.Embedding(self.num_classes,
                                           self.t_emb_dim)
-        #This condition handles the conditional class information as context for cross attention layers
+        # This condition handles conditional class information as context for cross-attention layers
         if self.context_class:
             self.class_emb = nn.Embedding(self.num_classes,
                                           self.context_dim)
@@ -160,7 +160,7 @@ class Unet(nn.Module):
             out = self.conv_in(x)
         # B x C1 x H x W
         if torch.isnan(out).any():
-            print("⚠️ NaN detectado en out después de conv_in")
+            print("⚠️ NaN detected in out after conv_in")
 
         # t_emb -> B x t_emb_dim
         t_emb = get_time_embedding(torch.as_tensor(t).long(), self.t_emb_dim)
@@ -194,11 +194,11 @@ class Unet(nn.Module):
         for idx, down in enumerate(self.downs):
             down_outs.append(out)
             if torch.isnan(out).any():
-                print("⚠️ NaN detectado en out después de out")   
+                print("⚠️ NaN detected in out after out")   
             out_bug = out
             out = down(out, t_emb, context_hidden_states)
             if torch.isnan(out).any():
-                print("⚠️ NaN detectado en out después de down_out")    
+                print("⚠️ NaN detected in out after down_out")    
         # down_outs  [B x C1 x H x W, B x C2 x H/2 x W/2, B x C3 x H/4 x W/4]
         # out B x C4 x H/4 x W/4
         
@@ -206,17 +206,17 @@ class Unet(nn.Module):
             out = mid(out, t_emb, context_hidden_states)
         # out B x C3 x H/4 x W/4
             if torch.isnan(out).any():
-                print("⚠️ NaN detectado en out después de mid_out")    
+                print("⚠️ NaN detected in out after mid_out")    
         for up in self.ups:
             down_out = down_outs.pop()
             out = up(out, down_out, t_emb, context_hidden_states)
             # out [B x C2 x H/4 x W/4, B x C1 x H/2 x W/2, B x 16 x H x W]
             if torch.isnan(out).any():
-                print("⚠️ NaN detectado en out después de up_out")    
+                print("⚠️ NaN detected in out after up_out")    
  
         out = self.norm_out(out) 
         if torch.isnan(out).any():
-            print("⚠️ NaN detectado en out después de norm_out")
+            print("⚠️ NaN detected in out after norm_out")
 
         out = nn.SiLU()(out)
         out = self.conv_out(out)
